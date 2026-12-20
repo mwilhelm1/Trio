@@ -1,0 +1,19 @@
+name: Weekly Trio update check
+
+on:
+  schedule:
+    # Sunday at 15:17 UTC (10:17 AM EST / 11:17 AM EDT).
+    # Minute 17 avoids GitHub Actions' busiest scheduling time.
+    - cron: "17 15 * * 0"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: write
+
+jobs:
+  check-and-build:
+    uses: ./.github/workflows/build_trio.yml
+    with:
+      run_type: weekly
+    secrets: inherit
